@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Rover - Health Assistant</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+ .container {
+    max-width: 800px; /* Increased width to accommodate resources */
+    width: 100%;
+    background-color: var(--container-bg);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+ h1 {
+  color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+}
+ .content-wrapper {
+    display: flex;
+    gap: 20px;
+    position: relative;
+}
+ .left-panel {
+    flex: 1;
+}
+ .right-panel {
+    flex: 1;
+    min-height: 200px;
+}
+ .rover-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    height: 200px;
+}
+ #rover-gif {
+    max-height: 100%;
+    border-radius: 10px;
+}
+ .response-container {
+  background-color: var(--response-bg);
+  color: var(--text-color);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    border-left: 4px solid #2c7a7b;
+}
+ #rover-response {
+    line-height: 1.6;
+    color: #234e52;
+}
+ .input-container {
+    display: flex;
+    gap: 10px;
+}
+ #user-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #cbd5e0;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+ #user-input:focus {
+    border-color: #2c7a7b;
+}
+ #send-btn {
+    background-color: #2c7a7b;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+ #send-btn:hover {
+    background-color: #1a5f5f;
+}
+ .typing-indicator {
+    display: none;
+    text-align: center;
+    color: #4a5568;
+    font-style: italic;
+    margin-top: 10px;
+}
+ .resources-container {
+  background-color: var(--resources-bg);
+    border-radius: 12px;
+    padding: 15px;
+    border-left: 4px solid #38a169;
+    min-height: 100px;
+}
+ .resources-title {
+    font-weight: bold;
+    color: #2c7a7b;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+ .resource-link {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c7a7b;
+    text-decoration: none;
+    padding: 8px 12px;
+    background-color: #e6fffa;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+ .resource-link:hover {
+    background-color: #b2f5ea;
+    text-decoration: underline;
+}
+ .disclaimer {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 20px;
+    text-align: center;
+    font-style: italic;
+}
+ /* New styles for the call button */
+.call-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #38b2ac;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 14px 20px;
+    border-radius: 30px;
+    margin: 20px auto 10px;
+    width: fit-content;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+ .call-button:hover {
+    background-color: #2c7a7b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+ .call-button:active {
+    transform: translateY(0);
+}
+ /* Responsive adjustments */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+     .call-button {
+        width: 90%;
+        margin: 20px auto 10px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Initially hide everything */
+body {
+opacity: 0;
+transition: opacity 1.5s ease-in; /* fade duration and effect */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.symptom-gif-container {
+margin-top: 20px;
+text-align: center;
+display: none;
+background-color: #f0fff4;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#symptom-gif {
+max-width: 100%;
+border-radius: 10px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#enable-sound {
+background-color: #38b2ac;
+color: white;
+border: none;
+border-radius: 25px;
+padding: 12px 20px;
+cursor: pointer;
+font-size: 16px;
+font-weight: bold;
+margin: 10px auto;
+display: block;
+transition: background-color 0.3s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#enable-sound:hover {
+background-color: #2c7a7b;
+}
+
+
+/* Dark Mode Code */
+:root {
+--bg-color: #f0f8ff;
+--container-bg: white;
+--text-color: #234e52;
+--primary-color: #2c7a7b;
+--response-bg: #e6fffa;
+--resources-bg: #f0fff4;
+--shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+[data-theme="dark"] {
+--bg-color: #1a202c;
+--container-bg: #2d3748;
+--text-color: #e2e8f0;
+--primary-color: #38b2ac;
+--response-bg: #2c5282;
+--resources-bg: #2d3748;
+--shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+
+[data-theme="dark"] .resource-link {
+background-color: #4a5568;
+color: #e2e8f0;
+}
+
+
+[data-theme="dark"] .resource-link:hover {
+background-color: #2c7a7b;
+}
+
+
+[data-theme="dark"] .call-button {
+background-color: #2c7a7b;
+}
+
+
+[data-theme="dark"] #send-btn {
+background-color: #38b2ac;
+}
+
+
+[data-theme="dark"] #send-btn:hover {
+background-color: #2c7a7b;
+}
+
+
+#dark-mode-toggle {
+background-color: #2c7a7b;
+color: white;
+border: none;
+border-radius: 25px;
+padding: 12px 20px;
+cursor: pointer;
+font-size: 16px;
+font-weight: bold;
+transition: background-color 0.3s;
+margin: 10px auto;
+display: block;
+}
+
+
+#dark-mode-toggle:hover {
+background-color: #1a5f5f;
+}
+
+
+[data-theme="dark"] #dark-mode-toggle {
+background-color: #38b2ac;
+}
+
+
+[data-theme="dark"] #dark-mode-toggle:hover {
+background-color: #2c7a7b;
+}
+
+
+[data-theme="dark"] #rover-response {
+color: white;
+}
+
+
+
+
+/* Sign in/Login Feature */
+/* Auth Modal Styles */
+/* Enhanced Auth Modal Styles */
+.auth-modal {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: linear-gradient(135deg, var(--container-bg) 0%, #f8fafc 100%);
+padding: 30px;
+border-radius: 20px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+z-index: 1000;
+width: 350px;
+border: 1px solid rgba(255,255,255,0.2);
+animation: modalSlideIn 0.3s ease-out;
+}
+
+
+.auth-modal h2 {
+color: var(--primary-color);
+text-align: center;
+margin-bottom: 25px;
+font-size: 24px;
+}
+
+
+.auth-modal input[type="text"] {
+width: 100%;
+padding: 15px;
+border: 2px solid #e2e8f0;
+border-radius: 10px;
+font-size: 16px;
+margin-bottom: 20px;
+transition: border-color 0.3s ease;
+box-sizing: border-box;
+}
+
+
+.auth-modal input[type="text"]:focus {
+outline: none;
+border-color: var(--primary-color);
+box-shadow: 0 0 0 3px rgba(44, 122, 123, 0.1);
+}
+
+
+.auth-modal button {
+width: 100%;
+padding: 15px;
+background: linear-gradient(135deg, #2c7a7b 0%, #38b2ac 100%);
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+margin-bottom: 20px;
+}
+
+
+.auth-modal button:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(44, 122, 123, 0.4);
+}
+
+
+.auth-modal p {
+text-align: center;
+color: #64748b;
+margin: 0;
+}
+
+
+.auth-modal a {
+color: var(--primary-color);
+text-decoration: none;
+font-weight: 600;
+}
+
+
+.auth-modal a:hover {
+text-decoration: underline;
+}
+
+
+@keyframes modalSlideIn {
+from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.9);
+}
+to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+}
+
+
+/* Dark mode modal adjustments */
+[data-theme="dark"] .auth-modal {
+background: linear-gradient(135deg, var(--container-bg) 0%, #2d3748 100%);
+border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+[data-theme="dark"] .auth-modal input[type="text"] {
+background: #4a5568;
+border-color: #4a5568;
+color: white;
+}
+
+
+[data-theme="dark"] .auth-modal input[type="text"]:focus {
+border-color: var(--primary-color);
+}
+
+
+.profile-picture-selection {
+margin: 15px 0;
+}
+
+
+.picture-options {
+display: flex;
+justify-content: space-around;
+margin: 10px 0;
+}
+
+
+.profile-option {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+cursor: pointer;
+border: 2px solid transparent;
+transition: border-color 0.3s;
+}
+
+
+.profile-option:hover {
+border-color: #2c7a7b;
+}
+
+
+input[type="radio"]:checked + .profile-option {
+border-color: #2c7a7b;
+border-width: 3px;
+}
+
+
+/* User Welcome Styles */
+/* Polished Welcome Area Styles */
+#user-welcome {
+ position: absolute;
+ top: 20px;
+ right: 20px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: linear-gradient(135deg, rgba(44, 122, 123, 0.1) 0%, rgba(56, 178, 172, 0.1) 100%);
+ padding: 10px 15px;
+ border-radius: 25px;
+ border: 1px solid rgba(44, 122, 123, 0.2);
+ backdrop-filter: blur(10px);
+ animation: slideInWelcome 0.5s ease-out;
+}
+.user-avatar {
+ width: 35px;
+ height: 35px;
+ border-radius: 50%;
+ border: 2px solid var(--primary-color);
+ box-shadow: 0 2px 8px rgba(44, 122, 123, 0.3);
+ transition: transform 0.3s ease;
+}
+
+
+.user-avatar:hover {
+ transform: scale(1.1);
+}
+
+
+#welcome-message {
+ color: var(--primary-color);
+ font-weight: 600;
+ font-size: 14px;
+ white-space: nowrap;
+}
+#logout-btn {
+ background: transparent;
+ color: var(--primary-color);
+ border: 1px solid var(--primary-color);
+ border-radius: 15px;
+ padding: 6px 12px;
+ font-size: 12px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ margin-left: 5px;
+}
+
+
+#logout-btn:hover {
+ background: var(--primary-color);
+ color: white;
+ transform: translateY(-1px);
+ box-shadow: 0 4px 12px rgba(44, 122, 123, 0.3);
+}
+
+
+/* Animation for welcome area */
+@keyframes slideInWelcome {
+ from {
+     opacity: 0;
+     transform: translateX(30px);
+ }
+ to {
+     opacity: 1;
+     transform: translateX(0);
+ }
+}
+
+
+/* Dark mode adjustments */
+[data-theme="dark"] #user-welcome {
+ background: linear-gradient(135deg, rgba(44, 122, 123, 0.15) 0%, rgba(56, 178, 172, 0.15) 100%);
+ border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+[data-theme="dark"] #logout-btn {
+ color: #e2e8f0;
+ border-color: #4a5568;
+}
+
+
+
+
+[data-theme="dark"] #logout-btn:hover {
+ background: var(--primary-color);
+ color: #1a202c;
+}
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+ #user-welcome {
+     top: 15px;
+     right: 15px;
+     padding: 8px 12px;
+ }
+  #welcome-message {
+     font-size: 12px;
+ }
+  .user-avatar {
+     width: 30px;
+     height: 30px;
+ }
+  #logout-btn {
+     padding: 5px 10px;
+     font-size: 11px;
+ }
+}
+
+
+@media (max-width: 480px) {
+ #user-welcome {
+     flex-direction: column;
+     gap: 8px;
+     text-align: center;
+     padding: 10px;
+ }
+  #welcome-message {
+     font-size: 11px;
+ }
+}
+
+
+/* Auth Overlay Styles - POLISHED VERSION */
+#auth-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.85);
+z-index: 9999;
+display: none;
+justify-content: center;
+align-items: center;
+backdrop-filter: blur(5px);
+animation: fadeIn 0.5s ease-out;
+}
+
+
+.auth-overlay-content {
+background: linear-gradient(135deg, var(--container-bg) 0%, #f8fafc 100%);
+padding: 40px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+max-width: 450px;
+width: 90%;
+border: 1px solid rgba(255,255,255,0.2);
+animation: slideUp 0.5s ease-out;
+}
+
+
+.auth-overlay-content h2 {
+color: var(--primary-color);
+margin-bottom: 15px;
+font-size: 28px;
+font-weight: bold;
+}
+
+
+.auth-overlay-content p {
+color: #64748b;
+margin-bottom: 30px;
+font-size: 16px;
+line-height: 1.5;
+}
+
+
+.auth-buttons {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+
+.auth-btn {
+padding: 15px 30px;
+border: none;
+border-radius: 50px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+min-width: 120px;
+}
+
+
+
+
+.auth-btn-primary {
+background: linear-gradient(135deg, #2c7a7b 0%, #38b2ac 100%);
+color: white;
+box-shadow: 0 4px 15px rgba(44, 122, 123, 0.3);
+}
+
+
+.auth-btn-secondary {
+background: transparent;
+color: var(--primary-color);
+border: 2px solid var(--primary-color);
+}
+
+
+.auth-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(44, 122, 123, 0.4);
+}
+
+
+.auth-btn-secondary:hover {
+background: var(--primary-color);
+color: white;
+}
+/* Animations */
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+
+@keyframes slideUp {
+from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+}
+/* Dark mode adjustments */
+[data-theme="dark"] .auth-overlay-content {
+background: linear-gradient(135deg, var(--container-bg) 0%, #2d3748 100%);
+border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+[data-theme="dark"] .auth-overlay-content p {
+color: #cbd5e0;
+}
+
+
+/* Disabled state for main content */
+.content-disabled {
+pointer-events: none;
+opacity: 0.6;
+filter: blur(2px);
+}
+
+
+</style>
+</head>
+<body>
+<!-- Login/Signup Modals -->
+<div id="auth-modals" style="display: none;">
+<div id="login-modal" class="auth-modal">
+<h2>Login</h2>
+<input type="text" id="login-username" placeholder="Username">
+<button id="login-btn">Login</button>
+<p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+</div>
+<div id="signup-modal" class="auth-modal">
+<h2>Create Account</h2>
+<input type="text" id="signup-username" placeholder="Choose a username">
+<div class="profile-picture-selection">
+  <h3>Choose a profile picture:</h3>
+  <div class="picture-options">
+    <label>
+      <input type="radio" name="profile-pic" value="heart_profile.gif">
+      <img src="heart_profile.gif" alt="Heart" class="profile-option">
+    </label>
+    <label>
+      <input type="radio" name="profile-pic" value="brain_profile.gif">
+      <img src="brain_profile.gif" alt="Brain" class="profile-option">
+    </label>
+    <label>
+      <input type="radio" name="profile-pic" value="lung_profile.gif">
+      <img src="lung_profile.gif" alt="Lung" class="profile-option">
+    </label>
+  </div>
+</div>
+<button id="signup-btn">Sign Up</button>
+<p>Already have an account? <a href="#" id="show-login">Login</a></p>
+</div>
+</div>
+<!-- User Welcome Area (add this near your header) -->
+<div id="user-welcome" style="display: none;">
+<img id="user-profile-pic" src="" alt="Profile" class="user-avatar">
+<span id="welcome-message"></span>
+<button id="logout-btn">Logout</button>
+</div>
+
+
+<!-- Auth Overlay - Blocks interaction until logged in -->
+<!-- Auth Overlay - POLISHED VERSION -->
+<div id="auth-overlay">
+<div class="auth-overlay-content">
+    <div style="margin-bottom: 25px;">
+        <img src="dr_rover_login.gif" alt="Doctor Rover" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px;">
+        <h2>Welcome to Doctor Rover</h2>
+        <p>Please authenticate to access your personalized health assistant and symptom analysis features.</p>
+    </div>
+     <div class="auth-buttons">
+        <button id="overlay-login-btn" class="auth-btn auth-btn-primary">
+            <span style="display: inline-block; margin-right: 8px;">→</span>
+            Login
+        </button>
+        <button id="overlay-signup-btn" class="auth-btn auth-btn-secondary">
+            <span style="display: inline-block; margin-right: 8px;">+</span>
+            Sign Up
+        </button>
+    </div>
+     <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+        <p style="font-size: 14px; color: #94a3b8; margin: 0;">
+            Your health data is kept private and secure
+        </p>
+    </div>
+</div>
+</div>
+
+
+<div class="container">
+<h1>Doctor Rover</h1>
+<div class="content-wrapper">
+    <div class="left-panel">
+        <div class="rover-container">
+            <img id="rover-gif" src="dr_rover_idle.gif" alt="Doctor Rover">
+        </div>
+ 
+        <div class="response-container">
+            <p id="rover-response">Hello! I'm Doctor Rover. How are you feeling today?</p>
+        </div>
+ 
+        <div class="input-container">
+            <input type="text" id="user-input" placeholder="Describe your symptoms...">
+            <button id="send-btn">Send</button>
+        </div>
+
+
+        <!-- Add this in your input-container div, after the send button -->
+<button id="voice-btn" style="background-color: #38b2ac; color: white; border: none; border-radius: 25px; padding: 12px; cursor: pointer; font-size: 16px;">
+🎤 Voice
+</button>
+
+
+        <div id="typing-indicator" class="typing-indicator">Doctor Rover is analyzing your response...</div>
+    </div>
+    <div class="right-panel">
+        <div class="resources-container">
+            <div class="resources-title">Recommended sites would pop up here:</div>
+            <div id="resource-links">
+                <p>Describe your symptoms to see relevant health resources.</p>
+            </div>
+        </div>
+        <div id="symptom-gif-container" class="symptom-gif-container">
+          <img id="symptom-gif" src="" alt="Symptom demonstration" style="display: none;">
+      </div>
+    </div>
+</div>
+
+
+<!-- Add this near your <h1> tag -->
+<!-- Moved call button outside content-wrapper for better placement -->
+<!-- Change this -->
+<button id="enable-sound">🔊 Enable Sound</button>
+<!-- Dark Mode Button -->
+<button id="dark-mode-toggle">🌙 Dark Mode</button>
+<a href="tel:2404090800" class="call-button">📞 Emergency Line</a>
+<!-- Add this near your emergency call button -->
+<p class="disclaimer">Warning: Doctor Rover is an AI assistant and not a substitute for professional medical advice. Always consult a healthcare provider for proper diagnosis and treatment. She also lacks conversational behavior and can only classify symptoms.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
